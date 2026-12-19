@@ -1,12 +1,13 @@
 ts
 export default function handler(req: any, res: any) {
-  if (req.method && req.method !== 'GET' && req.method !== 'HEAD') {
-    res.setHeader('Allow', 'GET, HEAD');
-    return res.status(405).json({ error: 'Method not allowed' });
+  if (req?.method && req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader?.('Allow', 'GET, HEAD');
+    res.statusCode = 405;
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ error: 'Method not allowed' }));
   }
 
-  return res.status(200).json({
-    bootstrapped: true,
-    requiresSetup: false,
-  });
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json');
+  return res.end(JSON.stringify({ bootstrapped: true, requiresSetup: false }));
 }
