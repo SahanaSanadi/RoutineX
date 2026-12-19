@@ -1,13 +1,17 @@
 ts
-export default function handler(req: any, res: any) {
-  if (req?.method && req.method !== 'GET' && req.method !== 'HEAD') {
-    res.setHeader?.('Allow', 'GET, HEAD');
+
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+export default function handler(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.statusCode = 405;
+    res.setHeader('Allow', 'GET, HEAD');
     res.setHeader('Content-Type', 'application/json');
-    return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    res.end(JSON.stringify({ error: 'Method not allowed' }));
+    return;
   }
 
-  res.statusCode = 401;
+  res.statusCode = 200;
   res.setHeader('Content-Type', 'application/json');
-  return res.end(JSON.stringify({ authenticated: false, user: null }));
+  res.end(JSON.stringify({ authenticated: false, user: null }));
 }
